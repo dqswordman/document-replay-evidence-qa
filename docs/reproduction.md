@@ -1,5 +1,7 @@
 # Reproducing the reported results
 
+Each contrast subtracts closed-book practice from document practice under the same test attachment. Keep the original 32 paired worlds and the 16-world independent refit in separate columns. Positive values favor document practice.
+
 **When Does Document Replay Help Evidence-State Question Answering?** · Wenzhang Du · v1.0.1
 
 The replay starts from saved choices or world-level summaries, according to the study. It reconstructs joint accuracy for each attachment condition and compares the training branches within world. The commands below reproduce the released comparisons on CPU.
@@ -29,3 +31,7 @@ The tasks use synthetic inventories and one 1.7B model. Continued mixed practice
 The [mixed-context scheduler](../code/mixed_schedule.py) and [adapter and optimizer](../code/adapter_optimizer.py) expose the original branch-balancing rules and parameter updates. The CPU check reads every released mixed schedule and verifies step identities, prompt-context counts and all saved mixed and fresh-world step losses. The optional optimizer module uses PyTorch. The scientific CPU checks use NumPy and the standard library.
 
 Run `python -B check_methods.py`. [Method guide](methods.md)
+
+## Redraw the paired comparison
+
+Run `python scripts/render_paired_comparison.py` from the repository root with Matplotlib installed. The script reads the saved result tables and produces the editable SVG and the PNG used in the current web report.
