@@ -1,6 +1,6 @@
 # Reproducing the reported results
 
-Each contrast subtracts closed-book practice from document practice under the same test attachment. Keep the original 32 paired worlds and the 16-world independent refit in separate columns. Positive values favor document practice.
+Subtract closed-book from document practice within the same test attachment. Compare the 32 original paired worlds with the independent fit on 16 new worlds. Read the matched-facts control separately.
 
 **When Does Document Replay Help Evidence-State Question Answering?** · Wenzhang Du · v1.0.1
 

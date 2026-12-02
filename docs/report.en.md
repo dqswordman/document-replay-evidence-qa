@@ -1,36 +1,40 @@
-# Document replay under a change of test attachment
+# Changing the test attachment reverses the advantage of document practice
 
-When Does Document Replay Help Evidence-State Question Answering?
+Wenzhang Du · v1.1.0 · 2026-12-01
 
-Wenzhang Du · Open Research Reports · v1.0.3 · 2026-12-01
+[Download the report PDF](report.en.pdf)
 
-Two adapters practised the same inventory questions and answers. One saw the documents during practice. On 32 paired test worlds it led closed-book practice by 19.25 percentage points with an unrelated synthetic attachment, then trailed by 7.92 points with length-matched WikiText. Training new adapters on 16 fresh worlds reproduced both directions.
+Two adapters practised identical questions and answers, one with documents and one closed book. On the same 32 synthetic inventory worlds, document practice led by 19.25 percentage points with an unrelated synthetic record attached and trailed by 7.92 with length-matched WikiText. A new fit on 16 other worlds reproduced both directions. The result identifies a dependence on the test attachment. Length matching and a separate same-facts control leave the cause of the reversal open.
 
-## One disputed inventory assignment
+## A source can name a value the catalogue should leave empty
 
-Zubiru’s inventory lists Pihene as its storage bay. An audit rules out that assignment. Asked what the inventory said, the model should still answer Pihene. Asked what belongs in the verified catalogue, it should leave the value unspecified. A third question asks for the verification state itself. One fact earns credit only when all three answers agree with the evidence.
+Fact-verification benchmarks such as FEVER distinguish claims that evidence supports, refutes or leaves unresolved. Here a model must also preserve what the source originally reported. A disputed value can remain the right answer to a source question while being ineligible for the verified catalogue. The three questions about one fact make that distinction measurable.
+
+Zubiru’s inventory reports Pihene as a storage bay, and an audit rules it out. The source question still calls for Pihene. The verification question asks for its status. The catalogue question calls for an unspecified value. A fact earns one correct outcome only if all three multiple-choice responses agree with the records.
 
 ![An inventory example, evidence-status readouts, and practice with or without attached documents.](../figures/design.png)
 
-Figure 1. Follow one disputed storage assignment through the three questions. The two training branches rehearse the same answers, with the supporting documents attached in only one branch.
+A record reports Pihene and an audit rules it out. The right source answer still names Pihene, while the verified catalogue field must remain unspecified. Joint accuracy requires those two answers and the audit status to be correct together.
 
-[Source data](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/figures/design.pdf)
+[Source](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/figures/design.pdf)
 
-## Identical practice questions, different access to documents
+## Keeping the training answers and the test worlds fixed
 
-Both specialists start from the same mixed-practice checkpoint and take 40 additional updates on identical question–answer pairs. Branch A practises closed book. Branch B reads the documents during practice. At test time, both receive either an unrelated synthetic verification record or a WikiText passage matched in length. Joint accuracy counts facts for which all three answers are correct.
+Both adapters start from the same mixed-practice checkpoint and take 40 further updates on identical question–answer pairs. One reads the training documents and the other practises closed book. At test time each receives the same questions with an unrelated synthetic attachment or with length-matched WikiText. This comparison changes what the model sees during practice and what accompanies the question at test.
 
-A third branch continues mixed practice. It matches the number of updates and supervised answers. Its later training mix and token count differ. The paired world is the uncertainty unit. The original specialist comparison uses 32 worlds; a fresh study trains new adapters on 16 new worlds.
+Each world contributes both attachment conditions and both training branches. The primary estimate pairs 32 worlds. A separate fit trains fresh adapters and tests 16 new worlds. The mixed-practice continuation matches update and supervised-answer counts, but its token count and subsequent training mix differ from either specialist.
 
-## The attachment reverses the measured advantage
+## The reversal survives a new fit
 
-Joint accuracy credits a fact only when all three multiple-choice answers agree with the recorded, audited and verified states. On 32 original worlds, document minus closed-book replay was +19.25 points with unrelated synthetic attachments (95% interval +13.38 to +25.20) and −7.92 with WikiText (−12.53 to −3.55). Newly trained adapters on 16 fresh worlds gave +17.16 and −6.89 points, respectively.
+With the synthetic attachment, the document-trained adapter’s joint accuracy exceeds closed-book practice by 19.25 percentage points (paired 95% interval +13.38 to +25.20). With WikiText it is 7.92 points lower (−12.53 to −3.55). The unit is a world, and the outcome requires all three evidence-state questions about a fact to be correct.
 
 ![Document replay leads with synthetic attachments and trails with WikiText in the original and newly trained worlds.](../figures/paired-comparison.png)
 
 Each point is the paired difference in joint accuracy, document-trained minus closed-book, in percentage points. Intervals resample worlds. The 16-world replication trained new adapters. WikiText was length-matched to the synthetic attachment.
 
-[Source data](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/reference/paper_comparisons.csv)
+[Source](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/reference/paper_comparisons.csv)
+
+On the 16 new worlds the differences are +17.16 and −6.89 points. Continued mixed practice on the original 32 worlds exceeds the stronger specialist by 5.58 points under the synthetic attachment and 9.23 under WikiText. That comparison changes several training exposures together, so it does not isolate document access alone.
 
 Differences in joint accuracy, in percentage points, paired within world. B−A subtracts closed-book from document replay. The last row compares continued mixed practice with the better specialist separately for each attachment.
 
@@ -40,26 +44,29 @@ Differences in joint accuracy, in percentage points, paired within world. B−A 
 | B − A | 16 | +17.16 | −6.89 |
 | MIX120 − stronger specialist | 32 | +5.58 | +9.23 |
 
-[Source data](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/reference/paper_comparisons.csv)
+[Source](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/reference/paper_comparisons.csv)
 
-## Presentation effects with the donor facts fixed
+## Scope of the attachment effect
 
-Keep the donor facts fixed and rewrite the synthetic record as prose. With explicit verdict cues, that change reduces the document-trained branch’s lead by 3.20 points. All four combinations of presentation and review cue still favor that branch. Reformatting these facts explains part of the change in its lead, while the reversal under WikiText remains unexplained.
+A further control preserves the donor facts and rewrites the synthetic record as prose. With explicit verdict cues, that rewrite narrows the document-trained branch’s lead by 3.20 points. All four combinations of presentation and review cue still favor it. Presentation explains some variation under these controlled facts but leaves the reversal with WikiText unexplained.
 
-The experiments use one Qwen3-1.7B backbone, synthetic worlds and multiple-choice outputs. Length matching leaves differences in vocabulary, discourse and familiarity. Real catalogues also require open-ended answers, source credibility and a cost model for incorrect entries. Those decisions lie beyond these readouts.
+The experiments use one Qwen3-1.7B backbone, synthetic inventory worlds and multiple-choice outputs. Length matching leaves vocabulary, discourse and familiarity free to vary. The results establish neither which of those factors drove the reversal nor how the two methods compare on open-ended real catalogues.
 
-## Rebuild joint accuracy from the saved choices
+## Rebuild a fact’s score before averaging worlds
 
-The release includes individual choices, world-level scores, fixed question plans and source attribution. On CPU, the replay checks 435,456 choices from the three follow-up studies, verifies 472 paired effects and writes 17 comparisons. The result map identifies the archived evidence for the earlier synthetic analyses and the original WikiText comparison.
+The release links each saved choice to the fact, question type and test attachment. The CPU replay rebuilds joint accuracy before comparing branches within each world. Source records also show the training schedule and the losses assigned to document and question practice, so the comparisons can be traced back to their defining conditions.
 
-The released context schedule verifies 1,440 mixed slots per world across 32 worlds. Recombining the document and question losses also recovers all 7,680 logged training-step objectives in the mixed and new-world studies. The adapter and Adam routines are included.
-
-```sh
+~~~sh
 python -B verify_manifest.py
 python -B reproduce.py --out replay
 python -B check_methods.py
-```
+~~~
 
-## Citation and materials
+## References and materials
 
-[Original manuscript · PDF](https://dqswordman.github.io/assets/reports/document-replay-evidence-qa/manuscript.pdf) · [Frozen release and checksums](https://github.com/dqswordman/document-replay-evidence-qa/releases/tag/v1.0.1) · [Result map and reproduction scope](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/docs/reproduction.md) · [Interactive evidence explorer](https://huggingface.co/spaces/DQSWORDMAN/document-replay-evidence-qa) · [Method implementation and worked checks](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/docs/methods.md)
+- [Original manuscript · PDF](https://dqswordman.github.io/assets/reports/document-replay-evidence-qa/manuscript.pdf)
+- [Frozen release and checksums](https://github.com/dqswordman/document-replay-evidence-qa/releases/tag/v1.0.1)
+- [Result map and reproduction scope](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/docs/reproduction.md)
+- [Interactive evidence explorer](https://huggingface.co/spaces/DQSWORDMAN/document-replay-evidence-qa)
+- [Method implementation and worked checks](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/docs/methods.md)
+- [FEVER, evidence-based claim verification](https://aclanthology.org/N18-1074/)

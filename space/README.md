@@ -1,6 +1,6 @@
 ---
 title: Document replay and evidence state
-short_description: Compare document practice across two attachment types
+short_description: Switch test attachments to see the advantage reverse
 emoji: 📑
 colorFrom: indigo
 colorTo: gray
@@ -20,10 +20,12 @@ pinned: false
 
 **Wenzhang Du** · Open Research Reports · v1.0.1
 
-Choose a training comparison and attachment type. Follow the same inventory questions through document and closed-book practice. Compare the sign of the score difference on synthetic attachments and WikiText, then inspect the newly fitted adapters.
+Keep the training pair and test questions fixed, then switch the attachment. The document-trained adapter leads with synthetic attachments and trails with WikiText. Inspect the independent refit to check whether that reversal survives new training.
 
 [Manuscript PDF](https://dqswordman.github.io/assets/reports/document-replay-evidence-qa/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/document-replay-evidence-qa/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/document-replay-evidence-qa/) · [GitHub](https://github.com/dqswordman/document-replay-evidence-qa) · [Frozen release](https://github.com/dqswordman/document-replay-evidence-qa/releases/tag/v1.0.1)
 
 The browser controls display measurements from the frozen release. Use the download below to run the CPU checks offline. Original code is MIT. Original research materials use CC BY 4.0. [Source notices](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/THIRD_PARTY_NOTICES.md) · [Evidence ZIP](https://huggingface.co/spaces/DQSWORDMAN/document-replay-evidence-qa/resolve/main/document-replay-evidence-qa-v1.0.1.zip)
 
 [Method implementation](https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/docs/methods.md)
+
+[English report PDF](https://dqswordman.github.io/assets/reports/document-replay-evidence-qa/report.en.pdf) · [中文技术报告 PDF](https://dqswordman.github.io/assets/reports/document-replay-evidence-qa/report.zh.pdf)

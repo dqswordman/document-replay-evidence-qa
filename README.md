@@ -2,7 +2,9 @@
 
 **Wenzhang Du** · [Open Research Reports](https://dqswordman.github.io/open-research/) · November 2026
 
-Two adapters practise the same questions and answers, with or without the training documents. On 32 paired test worlds the document-trained adapter led by 19.25 percentage points with an unrelated synthetic attachment and trailed by 7.92 with length-matched WikiText. The release includes an independent refit on 16 new worlds.
+An adapter that practised with documents led closed-book practice by 19.25 points on 32 paired worlds when a synthetic record accompanied the test question. With length-matched WikiText it trailed by 7.92. A new fit on 16 worlds reproduced the reversal. The outcome requires all three evidence-state answers for a fact to be correct.
+
+[English report PDF](docs/report.en.pdf) · [中文技术报告 PDF](docs/report.zh.pdf)
 
 [Manuscript PDF](paper/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/document-replay-evidence-qa/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/document-replay-evidence-qa/) · [Interactive explorer](https://huggingface.co/spaces/DQSWORDMAN/document-replay-evidence-qa) · [Download v1.0.1](https://github.com/dqswordman/document-replay-evidence-qa/releases/tag/v1.0.1)
 
